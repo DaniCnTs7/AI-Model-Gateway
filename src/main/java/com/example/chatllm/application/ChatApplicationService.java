@@ -1,67 +1,30 @@
 package com.example.chatllm.application;
 
-import java.util.List;
-import java.util.Map;
-import java.util.function.Function;
-import java.util.stream.Collectors;
-
 import org.springframework.stereotype.Service;
 
-import com.example.chatllm.config.AiProperties;
-import com.example.chatllm.presentation.dto.LlmPrompt;
-import com.example.chatllm.presentation.dto.LlmProvider;
-import com.example.chatllm.presentation.dto.LlmResult;
+import com.example.chatllm.domain.LlmPrompt;
+import com.example.chatllm.domain.LlmResult;
+import com.example.chatllm.routing.ModelRouter;
 
 @Service
 public class ChatApplicationService {
 
-    private final AiProperties properties;
+        private static final String SYSTEM_PROMPT = """
+                        Eres un asistente especializado
+                        en ingeniería de software.
 
-    private final Map<AiProperties.Provider, LlmProvider> providerRegistry;
+                        Responde con rigor técnico,
+                        claridad y ejemplos cuando sea necesario.
+                        """;
+        private final ModelRouter modelRouter;
 
-    public ChatApplicationService(
-            AiProperties properties,
-            List<LlmProvider> providers) {
-
-        this.properties = properties;
-
-        this.providerRegistry = providers.stream()
-                .collect(Collectors.toUnmodifiableMap(
-                        provider -> provider.provider(),
-                        Function.identity()));
-    }
-
-    public LlmResult ask(
-            String modelAlias,
-            String question) {
-
-        // 1. Seleccionar modelo por defecto
-        String selectedModel = (modelAlias == null || modelAlias.isBlank())
-                ? properties.defaultModel()
-                : modelAlias;
-
-        // 2. Buscar configuración
-        var modelDefinition = properties.models().get(selectedModel);
-
-        if (modelDefinition == null) {
-            throw new IllegalArgumentException(
-                    "Modelo no configurado: " + selectedModel);
+        public ChatApplicationService(ModelRouter modelRouter) {
+                this.modelRouter = modelRouter;
         }
 
-        // 3. Resolver proveedor
-        LlmProvider provider = providerRegistry.get(
-                AiProperties.Provider.valueOf(modelDefinition.provider()));
+        public LlmResult ask(String model, String question) {
+                LlmPrompt prompt = new LlmPrompt(SYSTEM_PROMPT, question);
 
-        if (provider == null) {
-            throw new IllegalStateException(
-                    "Proveedor no disponible");
+                return modelRouter.generate(model, prompt);
         }
-
-        // 4. Ejecutar modelo
-        return provider.generate(
-                modelDefinition.model(),
-                new LlmPrompt(
-                        "Eres un asistente experto en ingeniería de software.",
-                        question));
-    }
 }

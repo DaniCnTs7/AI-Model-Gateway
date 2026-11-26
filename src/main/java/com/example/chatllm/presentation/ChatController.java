@@ -6,9 +6,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.example.chatllm.application.ChatApplicationService;
+import com.example.chatllm.domain.LlmResult;
 import com.example.chatllm.presentation.dto.ChatRequest;
 import com.example.chatllm.presentation.dto.ChatResponse;
-import com.example.chatllm.presentation.dto.LlmResult;
 
 import jakarta.validation.Valid;
 

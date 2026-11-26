@@ -5,10 +5,10 @@ import java.util.stream.Collectors;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnExpression;
 import org.springframework.stereotype.Component;
 
-import com.example.chatllm.config.AiProperties;
-import com.example.chatllm.presentation.dto.LlmPrompt;
-import com.example.chatllm.presentation.dto.LlmProvider;
-import com.example.chatllm.presentation.dto.LlmResult;
+import com.example.chatllm.domain.LlmPrompt;
+import com.example.chatllm.domain.LlmProvider;
+import com.example.chatllm.domain.LlmProviderType;
+import com.example.chatllm.domain.LlmResult;
 import com.openai.client.OpenAIClient;
 import com.openai.models.responses.ResponseCreateParams;
 
@@ -23,8 +23,8 @@ public class OpenAiProvider implements LlmProvider {
   }
 
   @Override
-  public AiProperties.Provider provider() {
-    return AiProperties.Provider.OPENAI;
+  public LlmProviderType type() {
+    return LlmProviderType.OPENAI;
   }
 
   @Override
@@ -49,7 +49,7 @@ public class OpenAiProvider implements LlmProvider {
 
     return new LlmResult(
         text,
-        provider().name(),
+        type().name(),
         model);
   }
 }

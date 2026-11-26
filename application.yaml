@@ -1,0 +1,20 @@
+ai:
+  default-model: gemini-fast
+
+  models:
+    gemini-fast:
+      provider: GOOGLE
+      model: ${GEMINI_FAST_MODEL:gemini-3.5-flash-lite}
+
+    openai-main:
+      provider: OPENAI
+      model: ${OPENAI_MODEL:gpt-6.2-astra}
+
+  google:
+    api-key: ${GOOGLE_API_KEY}
+
+  openai:
+    api-key: ${OPENAI_API_KEY:}
+
+server:
+  port: 8080

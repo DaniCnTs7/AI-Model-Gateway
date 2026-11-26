@@ -10,6 +10,10 @@ ai:
       provider: OPENAI
       model: ${OPENAI_MODEL:gpt-6.2-astra}
 
+    gemini-advanced:
+      provider: GOOGLE
+      model: ${GEMINI_ADVANCED_MODEL:gemini-3.6-flash}
+
   google:
     api-key: ${GOOGLE_API_KEY}
 
